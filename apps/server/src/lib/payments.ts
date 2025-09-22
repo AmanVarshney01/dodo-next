@@ -1,6 +1,6 @@
-import { Polar } from "@polar-sh/sdk";
+import DodoPayments from "dodopayments";
 
-export const polarClient = new Polar({
-	accessToken: process.env.POLAR_ACCESS_TOKEN,
-	server: "sandbox",
+export const dodoPayments = new DodoPayments({
+	bearerToken: process.env.DODO_PAYMENTS_API_KEY!,
+	environment: "test_mode",
 });

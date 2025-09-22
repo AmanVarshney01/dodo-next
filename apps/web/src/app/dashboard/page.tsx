@@ -14,11 +14,11 @@ export default async function DashboardPage() {
 		redirect("/login");
 	}
 
-	const { data: customerState, error } = await authClient.customer.state({
+	const { data: customerState, error } = await authClient.dodopayments.customer.payments.list({
 		fetchOptions: {
-			headers: await headers(),
-		},
-	});
+			headers: await headers()
+		}
+	})
 
 	return (
 		<div>

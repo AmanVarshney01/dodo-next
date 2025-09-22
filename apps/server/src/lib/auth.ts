@@ -1,9 +1,14 @@
 import { betterAuth, type BetterAuthOptions } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { polar, checkout, portal } from "@polar-sh/better-auth";
-import { polarClient } from "./payments";
+import { dodoPayments } from "./payments";
 import { db } from "../db";
 import * as schema from "../db/schema/auth";
+import {
+	dodopayments,
+	checkout,
+	portal,
+	webhooks,
+} from "@dodopayments/better-auth";
 
 export const auth = betterAuth<BetterAuthOptions>({
 	database: drizzleAdapter(db, {
@@ -23,19 +28,18 @@ export const auth = betterAuth<BetterAuthOptions>({
 		},
 	},
 	plugins: [
-		polar({
-			client: polarClient,
+		dodopayments({
+			client: dodoPayments,
 			createCustomerOnSignUp: true,
-			enableCustomerPortal: true,
 			use: [
 				checkout({
 					products: [
 						{
-							productId: "your-product-id",
+							productId: "",
 							slug: "pro",
 						},
 					],
-					successUrl: process.env.POLAR_SUCCESS_URL,
+					successUrl: process.env.DODO_PAYMENTS_SUCCESS_URL,
 					authenticatedUsersOnly: true,
 				}),
 				portal(),
